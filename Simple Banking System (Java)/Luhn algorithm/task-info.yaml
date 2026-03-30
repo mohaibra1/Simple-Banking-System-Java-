@@ -4,7 +4,11 @@ files:
     visible: true
     learner_created: false
   - name: test/SimpleBankSystemTest.java
+    visible: true
     learner_created: false
 feedback_link: https://hyperskill.org/projects/93/stages/516/implement#comment
-status: Unchecked
+status: Solved
+feedback:
+  message: Congratulations!
+  time: "Mon, 30 Mar 2026 22:41:12 UTC"
 record: -1

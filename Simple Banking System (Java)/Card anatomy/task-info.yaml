@@ -5,21 +5,6 @@ files:
     learner_created: false
   - name: test/SimpleBankSystemTest.java
     learner_created: false
-  - name: src/banking/BankingSystem.java
-    visible: true
-    learner_created: true
-  - name: src/banking/BankCard.java
-    visible: true
-    learner_created: true
-  - name: src/banking/BankAccount.java
-    visible: true
-    learner_created: true
-  - name: src/banking/Customer.java
-    visible: true
-    learner_created: true
 feedback_link: https://hyperskill.org/projects/93/stages/515/implement#comment
 status: Solved
-feedback:
-  message: Congratulations!
-  time: "Sun, 29 Mar 2026 19:18:46 UTC"
 record: -1

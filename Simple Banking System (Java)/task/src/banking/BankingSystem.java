@@ -32,14 +32,15 @@ public class BankingSystem {
 
     public void createAccount(){
         System.out.println();
-        String cardNumber = cardNumberGenerator();
-        int pin = pinGenerator();
+        String cardNumber = generateCardWithPrefix();
+        String pin = pinGenerator();
 
         Customer customer = new Customer("Unknown");
         BankCard bankCard = new BankCard(cardNumber, pin);
         BankAccount bankAccount = new BankAccount(accountNumber++,0, customer);
         bankAccount.addBankCard(bankCard);
         accounts.add(bankAccount);
+        customer.getAccounts().add(bankAccount);
 
         System.out.println("You card has been created");
         System.out.println("Your card number:\n" + cardNumber);
@@ -59,8 +60,10 @@ public class BankingSystem {
             //find account
             BankAccount account = getAccount(cardNumber);
             BankCard foundCardNumber = account.getCardNumber(cardNumber);
-            if(foundCardNumber.getPin() != Integer.parseInt(pinNumber)){
-                throw new Exception("");
+            if (foundCardNumber == null || !foundCardNumber.getPin().equals(pinNumber)) {
+
+                System.out.println("\nWrong card number or pin\n");
+                return;
             }
             copy = account;
             System.out.println();
@@ -77,6 +80,7 @@ public class BankingSystem {
         accountDetails(copy);
 
     }
+
 
     private void accountDetails(BankAccount account){
         boolean stop = false;
@@ -113,29 +117,60 @@ public class BankingSystem {
     private BankAccount getAccount(String cardNumber){
         for(int i = 0; i < accounts.size(); i++){
             BankCard foundCard = accounts.get(i).getCardNumber(cardNumber);
-            if(cardNumber.equals(foundCard.getCardNumber())){
-                return  accounts.get(i);
+            if(foundCard != null) {
+                return accounts.get(i);
             }
         }
         throw new NullPointerException("");
     }
 
-    private String cardNumberGenerator(){
-        String firstSix = "400000";
+    public String generateCardWithPrefix() {
+        String prefix = "400000";
+        int totalLength = 16;
+        int[] digits = new int[totalLength];
 
-        StringBuilder customerNumber = new StringBuilder();
-        for(int i = 0; i < 9; i++){
-            customerNumber.append(rand.nextInt(10));
+        // 1. Fill the first 6 digits with the prefix
+        for (int i = 0; i < prefix.length(); i++) {
+            digits[i] = Character.getNumericValue(prefix.charAt(i));
         }
-        return firstSix + customerNumber.toString() + rand.nextInt(10);
+
+        // 2. Fill the next 9 digits with random numbers
+        for (int i = 6; i < 15; i++) {
+            digits[i] = rand.nextInt(10);
+        }
+
+        // 3. Calculate the Luhn sum for the first 15 digits
+        int sum = 0;
+        for (int i = 0; i < 15; i++) {
+            int digit = digits[i];
+
+            /*
+               In a 16-digit card, we double every digit at an EVEN index
+               (0, 2, 4, 6, 8, 10, 12, 14) to follow the right-to-left rule.
+            */
+            if (i % 2 == 0) {
+                digit *= 2;
+                if (digit > 9) digit -= 9;
+            }
+            sum += digit;
+        }
+
+        // 4. Determine the 16th digit (the check digit)
+        int checkDigit = (10 - (sum % 10)) % 10;
+        digits[15] = checkDigit;
+
+        // 5. Build the final String
+        StringBuilder sb = new StringBuilder();
+        for (int d : digits) sb.append(d);
+        return sb.toString();
     }
 
-    private int pinGenerator(){
+    private String pinGenerator() {
         StringBuilder sb = new StringBuilder();
-        for(int i = 0; i < 4; i++){
+        for (int i = 0; i < 4; i++) {
             sb.append(rand.nextInt(10));
         }
-        return Integer.parseInt(sb.toString());
+        return sb.toString();
     }
 
     private void printInstruction(){

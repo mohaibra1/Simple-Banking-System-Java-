@@ -15,4 +15,8 @@ public class Customer {
     public String getName() {
         return name;
     }
+
+    public List<BankAccount> getAccounts() {
+        return accounts;
+    }
 }

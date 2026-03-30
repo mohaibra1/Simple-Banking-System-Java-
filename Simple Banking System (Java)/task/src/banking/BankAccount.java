@@ -24,10 +24,6 @@ public class BankAccount {
         return accountNumber;
     }
 
-    public void addCard(BankCard bankCard) {
-        this.bankCard.add(bankCard);
-    }
-
     public BankCard getCardNumber(String cardNumber) {
         for(BankCard card : bankCard) {
             if(card.getCardNumber().equals(cardNumber)) {

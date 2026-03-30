@@ -2,9 +2,9 @@ package banking;
 
 public class BankCard {
     private String cardNumber;
-    private int pin;
+    private String pin;
 
-    public BankCard(String cardNumber, int pin) {
+    public BankCard(String cardNumber, String pin) {
         this.cardNumber = cardNumber;
         this.pin = pin;
     }
@@ -13,7 +13,7 @@ public class BankCard {
         return cardNumber;
     }
 
-    public int getPin() {
+    public String getPin() {
         return pin;
     }
 
