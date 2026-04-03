@@ -34,18 +34,19 @@ public class BankRepository {
         }
     }
 
-    public void addCard(String cardNumber, String pin, int balance) {
+    public void addCard(BankCard card) {
+        String cardNumber = card.getCardNumber();
+        String pin = card.getPin();
+        int balance = card.getBalance();
         try (Connection conn = ds.getConnection()) {
-            try (Statement stmt = conn.createStatement()) {
-                String sql = "INSERT INTO CARD(id, number, pin, balance) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO CARD(id, number, pin, balance) VALUES (?, ?, ?, ?)";
 
-                PreparedStatement pstmt = conn.prepareStatement(sql);
-                pstmt.setString(2, cardNumber);
-                pstmt.setString(3, pin);
-                pstmt.setInt(4, balance);
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(2, cardNumber);
+            pstmt.setString(3, pin);
+            pstmt.setInt(4, balance);
 
                 pstmt.executeUpdate();
-            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -73,6 +74,61 @@ public class BankRepository {
         }
 
         return null;
+    }
+
+    public void updateAmount(BankCard card, int amount) {
+        String sql = "UPDATE CARD SET BALANCE = BALANCE + ? WHERE number = ?";
+
+        try(Connection conn = ds.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
+            pstmt.setString(1, card.getCardNumber());
+
+            pstmt.setInt(1, amount);
+            pstmt.setString(2, card.getCardNumber());
+
+            pstmt.executeUpdate();
+
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void transfer(String fromCard, String toCard, int amount){
+        String withdrawsql = "UPDATE CARD SET balance = balance - ? WHERE number = ?";
+        String depostsql = "UPDATE CARD SET balance = balance + ? WHERE number = ?";
+
+        try(Connection conn = ds.getConnection()){
+            conn.setAutoCommit(false);
+            try (PreparedStatement withdraw = conn.prepareStatement(withdrawsql);
+                PreparedStatement deposit = conn.prepareStatement(depostsql)){
+                withdraw.setInt(1, amount);
+                withdraw.setString(2, fromCard);
+                withdraw.executeUpdate();
+
+                deposit.setInt(1, amount);
+                deposit.setString(2, toCard);
+                deposit.executeUpdate();
+
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                e.printStackTrace();
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void deleteCard(String cardNumber) {
+        String sql = "DELETE FROM CARD WHERE number = ?";
+        try(Connection conn = ds.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
+            pstmt.setString(1, cardNumber);
+            pstmt.executeUpdate();
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
     }
 
     public void dropDatabase() {

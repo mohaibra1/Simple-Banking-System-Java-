@@ -39,10 +39,10 @@
 
 Your card has been created
 Your card number:
-4000001068774330
+4000008292450876
 
 Your PIN:
-8912
+3341
 
 1. Create an account
 2. Log into account
@@ -51,10 +51,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000007855599814
+4000001063953442
 
 Your PIN:
-2349
+4446
 
 1. Create an account
 2. Log into account
@@ -63,10 +63,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000005565814309
+4000006458553350
 
 Your PIN:
-3542
+1647
 
 1. Create an account
 2. Log into account
@@ -75,10 +75,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000009360529872
+4000000811921610
 
 Your PIN:
-0800
+6127
 
 1. Create an account
 2. Log into account
@@ -87,10 +87,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000008150020134
+4000006574859749
 
 Your PIN:
-5279
+3938
 
 1. Create an account
 2. Log into account
@@ -98,11 +98,11 @@ Your PIN:
 > 0
 
 Bye!
-[0;34m4000001068774330
-[0m[0;34m4000007855599814
-[0m[0;34m4000005565814309
-[0m[0;34m4000009360529872
-[0m[0;34m4000008150020134
+[0;34m4000008292450876
+[0m[0;34m4000001063953442
+[0m[0;34m4000006458553350
+[0m[0;34m4000000811921610
+[0m[0;34m4000006574859749
 [1;31m
 Start test 6[0m
 1. Create an account
@@ -112,10 +112,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000000447973969
+4000005392517711
 
 Your PIN:
-6142
+5175
 
 1. Create an account
 2. Log into account
@@ -123,14 +123,17 @@ Your PIN:
 > 2
 
 Enter your card number:
-> 4000000447973969
+> 4000005392517711
 Enter your PIN:
-> 6142
+> 5175
 
 !You have successfully logged in!
 
 1. Balance
-2. Log out
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
 	0. Exit
 > 0
 
@@ -144,10 +147,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000004276521758
+4000006931629751
 
 Your PIN:
-7048
+6928
 
 1. Create an account
 2. Log into account
@@ -155,9 +158,9 @@ Your PIN:
 > 2
 
 Enter your card number:
-> 4000004276521758
+> 4000006931629751
 Enter your PIN:
-> 2885
+> 4041
 
 Wrong card number or PIN
 
@@ -176,10 +179,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000004150640807
+4000001073169963
 
 Your PIN:
-4345
+2621
 
 1. Create an account
 2. Log into account
@@ -187,9 +190,9 @@ Your PIN:
 > 2
 
 Enter your card number:
-> 400000227874858
+> 400000452400959
 Enter your PIN:
-> 4345
+> 2621
 
 Wrong card number or PIN
 
@@ -208,10 +211,10 @@ Your PIN:
 
 Your card has been created
 Your card number:
-4000008172448503
+4000008337315126
 
 Your PIN:
-6317
+2106
 
 1. Create an account
 2. Log into account
@@ -219,20 +222,264 @@ Your PIN:
 > 2
 
 Enter your card number:
-> 4000008172448503
+> 4000008337315126
 Enter your PIN:
-> 6317
+> 2106
 
 !You have successfully logged in!
 
 1. Balance
-2. Log out
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
 	0. Exit
 > 1
 
-Balance: 0
+Balance: 0
+
 1. Balance
-2. Log out
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 0
+
+Bye!
+[1;31m
+Start test 10[0m
+1. Create an account
+2. Log into account
+	0. Exit
+> 1
+
+Your card has been created
+Your card number:
+4000004315515456
+
+Your PIN:
+9084
+
+1. Create an account
+2. Log into account
+	0. Exit
+> 2
+
+Enter your card number:
+> 4000004315515456
+Enter your PIN:
+> 9084
+
+!You have successfully logged in!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 2
+
+Enter income:
+> 10000
+Income was added!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 0
+
+Bye!
+1. Create an account
+2. Log into account
+	0. Exit
+> 2
+
+Enter your card number:
+> 4000004315515456
+Enter your PIN:
+> 9084
+
+!You have successfully logged in!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 2
+
+Enter income:
+> 15000
+Income was added!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 0
+
+Bye!
+[1;31m
+Start test 11[0m
+1. Create an account
+2. Log into account
+	0. Exit
+> 1
+
+Your card has been created
+Your card number:
+4000000495351175
+
+Your PIN:
+8177
+
+1. Create an account
+2. Log into account
+	0. Exit
+> 1
+
+Your card has been created
+Your card number:
+4000004013332642
+
+Your PIN:
+8423
+
+1. Create an account
+2. Log into account
+	0. Exit
+> 2
+
+Enter your card number:
+> 4000004013332642
+Enter your PIN:
+> 8423
+
+!You have successfully logged in!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 3
+
+	Transfer
+Enter card number:
+> 2000007269641764
+CProbably you made a mistake in the card number. Please try again!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 3
+
+	Transfer
+Enter card number:
+> 2000007269641768
+Such a card does not exist.
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 3
+
+	Transfer
+Enter card number:
+> 4000000495351175
+,Enter how much money you want to transfer:
+	> 100000
+Not enough money!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 2
+
+Enter income:
+> 20000
+Income was added!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 3
+
+	Transfer
+Enter card number:
+> 4000000495351175
+,Enter how much money you want to transfer:
+> 10000
+
+Success!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 0
+
+Bye!
+[1;31m
+Start test 12[0m
+1. Create an account
+2. Log into account
+	0. Exit
+> 1
+
+Your card has been created
+Your card number:
+4000002441215819
+
+Your PIN:
+1087
+
+1. Create an account
+2. Log into account
+	0. Exit
+> 2
+
+Enter your card number:
+> 4000002441215819
+Enter your PIN:
+> 1087
+
+!You have successfully logged in!
+
+1. Balance
+2. Add income
+3. Do transfer
+4. Close account
+5. Log out
+	0. Exit
+> 4
+&Account has been successfully closed
+
+1. Create an account
+2. Log into account
 	0. Exit
 > 0
 

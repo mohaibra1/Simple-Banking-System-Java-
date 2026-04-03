@@ -69,15 +69,39 @@ public class BankingSystem {
     }
 
     private boolean accountMenu(BankCard card) {
+        boolean cardExists = false;
         while (true) {
             printAccountInstruction();
             String input = sc.nextLine();
 
             switch (input) {
                 case "1":
-                    System.out.println("\nBalance: " + card.getBalance());
+                    System.out.println("\nBalance: " + bankService.getBalance(card) + "\n");
                     break;
                 case "2":
+                    System.out.println("\nEnter income:");
+                    String amount = sc.nextLine();
+                    bankService.addIncome(card, Integer.parseInt(amount));
+                    System.out.println();
+                    break;
+                case "3":
+                    System.out.println("\nTransfer\nEnter card number:");
+                    String transferCardNumber = sc.nextLine();
+                    boolean valid = bankService.checkBankDetails(transferCardNumber);
+                    if(!valid) {
+                        System.out.println();
+                        continue;
+                    }
+                    System.out.println("Enter how much money you want to transfer:");
+                    String transferAmount = sc.nextLine();
+                    bankService.doTransfer(card, transferCardNumber, Integer.parseInt(transferAmount));
+                    System.out.println();
+                    break;
+                case "4":
+                    bankService.closeAccount(card);
+                    System.out.println();
+                    return false;
+                case "5":
                     System.out.println("\nYou have successfully logged out!\n");
                     return false;
                 case "0":
@@ -97,7 +121,10 @@ public class BankingSystem {
     private void printAccountInstruction() {
         System.out.println("""
                 1. Balance
-                2. Log out
+                2. Add income
+                3. Do transfer
+                4. Close account
+                5. Log out
                 0. Exit""");
     }
 }

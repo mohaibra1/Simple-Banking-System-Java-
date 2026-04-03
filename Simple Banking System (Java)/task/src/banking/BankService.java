@@ -25,7 +25,7 @@ public class BankService {
 
         account.addCard(bankCard);
         accountsByCard.put(cardNumber, account);
-        bankRepository.addCard(cardNumber, pin, 0);
+        bankRepository.addCard(bankCard);
 
         return bankCard;
     }
@@ -91,5 +91,73 @@ public class BankService {
 
     public BankAccount getAccount(String cardNumber){
         return accountsByCard.get(cardNumber);
+    }
+
+    public int getBalance(BankCard card) {
+        BankCard card1 = bankRepository.findCard(card.getCardNumber());
+        return card1.getBalance();
+    }
+
+    public boolean checkBankDetails(String card) {
+        BankCard card1 = bankRepository.findCard(card);
+        if(!isValidLuhn(card)){
+            System.out.println("Probably you made a mistake in the card number. Please try again!");
+            return false;
+        }
+        if(card1 == null){
+            System.out.println("Such a card does not exist.");
+            return false;
+        }
+
+        return true;
+    }
+
+    public boolean isValidLuhn(String cardNumber) {
+        int sum = 0;
+        boolean alternate = false;
+
+        // loop from right to left
+        for (int i = cardNumber.length() - 1; i >= 0; i--) {
+            int n = Character.getNumericValue(cardNumber.charAt(i));
+
+            if (alternate) {
+                n *= 2;
+                if (n > 9) {
+                    n -= 9;
+                }
+            }
+
+            sum += n;
+            alternate = !alternate;
+        }
+
+        return sum % 10 == 0;
+    }
+
+    public void addIncome(BankCard card, int amount) {
+        if(!checkBankDetails(card.getCardNumber())){
+            return;
+        }
+        bankRepository.updateAmount(card, amount);
+        System.out.println("Income was added!");
+    }
+
+    public void doTransfer(BankCard card, String transferCard, int amount) {
+        BankCard card1 = bankRepository.findCard(transferCard);
+        if(amount > getBalance(card)){
+            System.out.println("Not enough money!");
+            return;
+        }
+
+        bankRepository.transfer(card.getCardNumber(),card1.getCardNumber(), amount);
+        System.out.println("Success!");
+    }
+
+    public void closeAccount(BankCard card) {
+        if(!checkBankDetails(card.getCardNumber())){
+            return;
+        }
+        bankRepository.deleteCard(card.getCardNumber());
+        System.out.println("Account has been successfully closed");
     }
 }
